@@ -111,6 +111,7 @@ Notes for developers: Bluepad32 cannot be used here because it brings its own Bl
 - After a run stopped with the robot's button, `Clean House` is ignored until `Clean Stop` is sent; the **Clean** button does this for you.
 - An error reported by the robot (for example 233, left wheel stuck) stays active until it is cleared, and while it is active the robot silently ignores `Clean House` and `Clean Spot`. Press **Clear error** (`GetErr Clear`) or the robot's own button before starting a run from an automation.
 - Odometry drifts; the laser feed is raw (no mapping is done on the ESP).
+- The serial console answers one command at a time. A laser scan requested while the ESP is polling the motors and sensors (every second) gets mixed with their replies and is lost, so the **Laser scan** button only queues the request: the scan runs inside the next polling cycle and its event arrives within about 1.5 s.
 
 ## License
 

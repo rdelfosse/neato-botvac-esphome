@@ -177,6 +177,11 @@ globals:
   - id: lds_valid
     type: int
     initial_value: "0"
+  # Tour de laser demandé par le bouton : fait dans le relevé de chaque seconde, pour ne pas
+  # croiser les réponses de GetMotors et GetDigitalSensors (sinon le tour est perdu).
+  - id: scan_req
+    type: bool
+    initial_value: "false"
   - id: last_reply
     type: uint32_t
     initial_value: "0"
@@ -361,9 +366,11 @@ script:
       - delay: 150ms
       - if:
           condition:
-            # Un tour de laser par seconde pendant un nettoyage (avant : un toutes les 3 s).
-            lambda: return id(en_nettoyage).state;
+            # Un tour de laser par seconde pendant un nettoyage (avant : un toutes les 3 s),
+            # ou un tour demandé par le bouton « Scanner au laser ».
+            lambda: return id(en_nettoyage).state || id(scan_req);
           then:
+            - lambda: id(scan_req) = false;
             - script.execute: send_lds_scan
             # Le scan fait environ 360 lignes : attendre la fin réelle de la réponse.
             - wait_until:
@@ -1095,7 +1102,7 @@ button:
     name: Scanner au laser
     icon: mdi:radar
     on_press:
-      - script.execute: send_lds_scan
+      - lambda: id(scan_req) = true;
   - platform: template
     name: Arrêter le pilotage
     icon: mdi:controller-off
