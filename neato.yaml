@@ -1030,6 +1030,15 @@ button:
           snprintf(buf, sizeof(buf), "Clean Spot Width %d Height %d\r\n",
                    (int) id(spot_largeur).state, (int) id(spot_hauteur).state);
           id(neato_uart).write_str(buf);
+  # Efface l'erreur mémorisée par le robot (comme un appui sur son bouton) : tant qu'elle est là,
+  # il refuse tout nettoyage. Le relevé GetErr suivant (5 s) publie « Aucune » si c'est fait.
+  - platform: template
+    name: Effacer l'erreur
+    icon: mdi:alert-remove-outline
+    on_press:
+      - uart.write:
+          id: neato_uart
+          data: "GetErr Clear\r\n"
   - platform: template
     name: Pause
     icon: mdi:pause

@@ -34,7 +34,7 @@ The first version used the robot's USB port, with the ESP32-S3 acting as a USB h
 
 | Kind | Entities (French names) |
 |---|---|
-| Buttons | Clean (`Nettoyer`), Spot clean (`Nettoyer autour`), Stop (`Arrêter`), Pause / Resume, Play sound, Set clock, Exit test mode, Laser scan, Stop driving, Forget controller, Restart the ESP |
+| Buttons | Clean (`Nettoyer`), Spot clean (`Nettoyer autour`), Stop (`Arrêter`), Clear error (`Effacer l'erreur`), Pause / Resume, Play sound, Set clock, Exit test mode, Laser scan, Stop driving, Forget controller, Restart the ESP |
 | Spot size | Width and height of the spot clean area, 100 to 500 cm |
 | Status | Activity (cleaning / moving / idle), Error, Cleaning, On the dock, Charging, Dustbin in place, Stuck, Test mode, Robot connected |
 | Battery | Level, voltage, temperature, fault, overheating, low, empty, gauge reliable |
@@ -109,6 +109,7 @@ Notes for developers: Bluepad32 cannot be used here because it brings its own Bl
 - No map or room selection on this model: cleaning is whole-home or a rectangular spot around the robot.
 - A cleaning run takes about 15 seconds to start (laser, vacuum, brush) before the wheels move.
 - After a run stopped with the robot's button, `Clean House` is ignored until `Clean Stop` is sent; the **Clean** button does this for you.
+- An error reported by the robot (for example 233, left wheel stuck) stays active until it is cleared, and while it is active the robot silently ignores `Clean House` and `Clean Spot`. Press **Clear error** (`GetErr Clear`) or the robot's own button before starting a run from an automation.
 - Odometry drifts; the laser feed is raw (no mapping is done on the ESP).
 
 ## License
